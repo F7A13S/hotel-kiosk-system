@@ -1,0 +1,1 @@
+export default function ErrorPage(){return <div>Error — Call staff 24x7</div>}

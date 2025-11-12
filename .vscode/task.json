@@ -1,0 +1,46 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "backend:dev",
+      "type": "shell",
+      "command": "pnpm --filter kiosk-backend dev",
+      "isBackground": true,
+      "problemMatcher": [
+        {
+          "pattern": [
+            { "regexp": ".+", "file": 1, "location": 2, "message": 3 }
+          ],
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": ".*",
+            "endsPattern": "backend up on :\\d+"
+          }
+        }
+      ]
+    },
+    {
+      "label": "frontend:dev",
+      "type": "shell",
+      "command": "pnpm --filter kiosk-frontend dev",
+      "isBackground": true,
+      "problemMatcher": [
+        {
+          "pattern": [
+            { "regexp": ".+", "file": 1, "location": 2, "message": 3 }
+          ],
+          "background": {
+            "activeOnStart": true,
+            "beginsPattern": ".*",
+            "endsPattern": "Local:.*http://localhost:5173"
+          }
+        }
+      ]
+    },
+    {
+      "label": "dev (FE+BE)",
+      "dependsOn": ["backend:dev", "frontend:dev"],
+      "dependsOrder": "parallel"
+    }
+  ]
+}

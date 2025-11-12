@@ -1,0 +1,25 @@
+{
+  "version": "0.2.0",
+  "compounds": [
+    {
+      "name": "Run FE + BE",
+      "configurations": ["Attach Backend", "Launch Frontend"]
+    }
+  ],
+  "configurations": [
+    {
+      "name": "Attach Backend",
+      "type": "node",
+      "request": "attach",
+      "port": 9229,
+      "restart": true,
+    },
+    {
+      "name": "Launch Frontend",
+      "type": "msedge",
+      "request": "launch",
+      "url": "http://localhost:5173",
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}

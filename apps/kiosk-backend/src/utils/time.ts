@@ -1,0 +1,1 @@
+export const CHECKIN='13:00'; export const CHECKOUT='11:00'

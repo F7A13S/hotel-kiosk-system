@@ -1,0 +1,8 @@
+:root {
+  --gap-xs: 6px;
+  --gap-sm: 10px;
+  --gap-md: 16px;
+  --gap-lg: 24px;
+  --gap-xl: 32px;
+  --radius: 24px;
+}

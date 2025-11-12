@@ -1,0 +1,1 @@
+export default function EarlyCheckinModal(){return <div>Early check-in $5/hour</div>}

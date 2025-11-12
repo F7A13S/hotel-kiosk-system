@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kiosk-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kiosk-backend
+  template:
+    metadata:
+      labels:
+        app: kiosk-backend
+    spec:
+      containers:
+        - name: backend
+          image: your-registry/kiosk-backend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 3000
+          env:
+            - name: NODE_ENV
+              value: "production"
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kiosk-backend
+spec:
+  selector:
+    app: kiosk-backend
+  ports:
+    - port: 3000
+      targetPort: 3000
+      protocol: TCP

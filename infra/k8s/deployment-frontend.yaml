@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kiosk-frontend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kiosk-frontend
+  template:
+    metadata:
+      labels:
+        app: kiosk-frontend
+    spec:
+      containers:
+        - name: frontend
+          image: your-registry/kiosk-frontend:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          env:
+            # if FE calls backend by DNS inside cluster:
+            - name: VITE_API_BASE
+              value: "http://kiosk-backend:3000"
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "300m"
+              memory: "256Mi"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kiosk-frontend
+spec:
+  selector:
+    app: kiosk-frontend
+  ports:
+    - port: 80
+      targetPort: 8080
+      protocol: TCP

@@ -1,0 +1,1 @@
+// Lock vendor HTTP client

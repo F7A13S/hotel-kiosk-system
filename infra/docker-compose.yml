@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+  kiosk-backend:
+    build:
+      context: ..
+      dockerfile: infra/docker/kiosk-backend.Dockerfile
+    container_name: kiosk-backend
+    environment:
+      - NODE_ENV=production
+      # If you add gateway credentials later, pass them here
+    ports:
+      - "3000:3000"
+    restart: unless-stopped
+
+  kiosk-frontend:
+    build:
+      context: ..
+      dockerfile: infra/docker/kiosk-frontend.Dockerfile
+    container_name: kiosk-frontend
+    # If you want FE to talk to BE via container DNS name, set VITE_API_BASE at build time and rebuild
+    # Alternatively, keep direct http://localhost:3000 in .env and skip this.
+    environment:
+      - VITE_API_BASE=http://kiosk-backend:3000
+    ports:
+      - "8080:8080"
+    depends_on:
+      - kiosk-backend
+    restart: unless-stopped

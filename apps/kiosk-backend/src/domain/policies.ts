@@ -1,0 +1,1 @@
+export const POLICY={ deposit:40, earlyPerHour:5, overstayPerHour:10, devicesPerRoom:2 }

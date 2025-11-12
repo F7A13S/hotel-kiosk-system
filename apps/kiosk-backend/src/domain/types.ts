@@ -1,0 +1,1 @@
+export type RoomType='SINGLE'|'DOUBLE'|'ADA_SINGLE'|'ADA_DOUBLE'

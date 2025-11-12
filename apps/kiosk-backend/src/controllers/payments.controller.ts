@@ -1,0 +1,1 @@
+export class PaymentsController{ authorize=async(req,res)=>res.json({ok:true}); capture=async(req,res)=>res.json({ok:true}) }

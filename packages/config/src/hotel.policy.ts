@@ -1,0 +1,1 @@
+export default { earlyPerHour:5, overstayPerHour:10, devices:2 }

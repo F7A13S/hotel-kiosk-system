@@ -1,0 +1,1 @@
+// printer adapter placeholder

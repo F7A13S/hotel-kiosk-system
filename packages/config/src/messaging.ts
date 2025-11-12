@@ -1,0 +1,1 @@
+export default { provider:'usa-basic', dailyReportHour:'05:00' }

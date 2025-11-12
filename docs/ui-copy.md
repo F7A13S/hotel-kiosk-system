@@ -1,0 +1,13 @@
+- Welcome: "Welcome — Self Check-In"
+- Lookup: "Reservation Lookup"
+- ID Verify: "Verify Your ID"
+- Payment: "Payment Authorization"
+- Room Type: "Select Room Type"
+- Assigning: "Assigning Your Room…"
+- Success: "Check-In Complete"
+- Policy short:
+  - "A refundable $40 deposit will be authorized and returned at checkout."
+  - "Early check-in is $5 per hour before 1:00 PM."
+  - "If not checked out by 11:00 AM, $10 per additional hour applies."
+  - "Minimum age 21. Accepted IDs: Driver’s License or Passport. No cash."
+  - "Digital keys (BLE/NFC) valid from check-in to check-out; share up to 2 devices."

@@ -1,0 +1,1 @@
+export default function CheckoutQRPage(){return <div>Owner test checkout link</div>}
